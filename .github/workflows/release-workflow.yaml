@@ -39,7 +39,7 @@ jobs:
       contents: write # softprops/action-gh-release creates the release with GITHUB_TOKEN
     steps:    
     - name: Create GitHub App token
-      uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+      uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
       id: app-token
       with:
         client-id: ${{ secrets.GH_APP_FB_DB_CI_WRITER_CLIENT_ID }}
@@ -55,7 +55,7 @@ jobs:
         persist-credentials: true
     
     - name: Set up node.js
-      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
         node-version: '20'
         package-manager-cache: false
@@ -115,7 +115,7 @@ jobs:
       shell: bash
 
     - name: GitHub release
-      uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
+      uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
       with:
         generate_release_notes: true
         tag_name: ${{ steps.tag_generation.outputs.new_tag }}
